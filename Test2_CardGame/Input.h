@@ -29,7 +29,6 @@ public:
 	void SavePreviouseKeyStates();
 
 private:
-	static Input* instance;
 	// 키 입력 정보 관리 변수.
 	KeyState keyStates[256] = { };
 };

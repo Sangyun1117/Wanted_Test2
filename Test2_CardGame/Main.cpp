@@ -17,9 +17,14 @@
 //- 카드 정보(CSV)
 //- 아래 csv 텍스트를 파일로 저장하고 프로젝트에 활용
 #include <iostream>
+#include "MyVector.h"
 #include <vector>
 #include "Input.h"
 #include <cstdlib>
+
+#define _CRTDBG_MAP_ALLOC
+#include <stdlib.h>
+#include <crtdbg.h>
 struct Card {
 	int id;
 	std::string name;
@@ -38,8 +43,9 @@ void PrintCard(Card card) {
 }
 
 int main() {
-	//Input input;
-	std::vector<Card>cards;
+	_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
+
+	MyVector<Card>cards;
 
 	char buffer[256];
 	FILE* file = nullptr;
@@ -94,13 +100,13 @@ int main() {
 		Input::Get().ProcessInput();
 		if (Input::Get().GetKeyDown(VK_LEFT)) {
 			system("cls");
-			if (cardIdx == 0) cardIdx = cards.size() - 1;
+			if (cardIdx == 0) cardIdx = cards.GetSize() - 1;
 			else --cardIdx;
 			PrintCard(cards[cardIdx]);
 		}
 		if (Input::Get().GetKeyDown(VK_RIGHT)) {
 			system("cls");
-			cardIdx = (cardIdx + 1) % cards.size();
+			cardIdx = (cardIdx + 1) % cards.GetSize();
 			PrintCard(cards[cardIdx]);
 		}
 		if (Input::Get().GetKeyDown(VK_ESCAPE)) {
